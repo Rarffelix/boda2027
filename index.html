@@ -33,10 +33,9 @@
 </head>
 <body class="bg-bodas-crema text-bodas-oscuro font-sans" style="background-color: #F9F7F2;">
 
-    <!-- HERO SECTION (CORREGIDO PARA PC Y CELULAR) -->
+    <!-- HERO SECTION -->
     <section class="relative h-screen flex flex-col items-center justify-start pt-[12vh] md:pt-[15vh] text-white overflow-hidden" style="background-color: #F9F7F2;">
         <div class="absolute inset-0 z-0">
-            <!-- object-[50%_25%] asegura que la vista en PC enfoque sus caras y el fondo libre superior -->
             <img src="savetodate.jpg" class="w-full h-full object-cover object-top md:object-[50%_25%]" alt="Ricardo y Denisse">
             <div class="absolute inset-0 bg-black/40"></div>
         </div>
@@ -121,17 +120,31 @@
                 <img src="Anios.jpg" class="w-full h-80 sm:h-96 object-cover object-center hover:scale-105 transition-all duration-700" alt="Nuestra Historia">
             </div>
 
-            <!-- TARJETA RECEPCIÓN -->
-            <div class="max-w-lg mx-auto">
-                <div class="glass p-8 rounded-[2rem] shadow-sm border border-white flex flex-col items-center text-center">
+            <!-- TARJETAS RECEPCIÓN Y VESTIMENTA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- TARJETA RECEPCIÓN -->
+                <div class="glass p-8 rounded-[2rem] shadow-sm border border-white flex flex-col items-center text-center h-full">
                     <span class="text-4xl mb-4 text-bodas-rosa">🥂</span>
                     <h4 class="font-serif text-2xl mb-4 italic text-bodas-rosa">Recepción</h4>
-                    <div class="space-y-2 mb-8 text-sm text-gray-700">
+                    <div class="space-y-2 mb-8 text-sm text-gray-700 flex-grow flex flex-col justify-center">
                         <p class="font-bold text-base text-bodas-oscuro">Campo Guadalupe La Pista</p>
                         <p>C. 4, 85134 Cdad. Obregón, Son.</p>
-                        <p class="font-semibold italic">⏰ 17:00 hrs</p>
+                        <p class="font-semibold italic mt-2">⏰ 17:00 hrs</p>
                     </div>
-                    <a href="https://maps.app.goo.gl/aZXNeL9a6GjEwTqF8" target="_blank" class="border border-bodas-rosa text-bodas-rosa px-8 py-2 rounded-full hover:bg-bodas-rosa hover:text-white transition-all text-xs uppercase tracking-widest font-bold">Ver Salón</a>
+                    <a href="https://maps.app.goo.gl/aZXNeL9a6GjEwTqF8" target="_blank" class="w-full mt-auto border border-bodas-rosa text-bodas-rosa px-8 py-3 rounded-full hover:bg-bodas-rosa hover:text-white transition-all text-xs uppercase tracking-widest font-bold">Ver Salón</a>
+                </div>
+
+                <!-- TARJETA VESTIMENTA -->
+                <div class="glass p-8 rounded-[2rem] shadow-sm border border-white flex flex-col items-center text-center h-full">
+                    <span class="text-4xl mb-4 text-bodas-rosa">👗</span>
+                    <h4 class="font-serif text-2xl mb-4 italic text-bodas-rosa">Código de Vestimenta</h4>
+                    <div class="space-y-2 mb-8 text-sm text-gray-700 flex-grow flex flex-col justify-center">
+                        <p class="font-extrabold text-xl text-bodas-oscuro uppercase tracking-widest">Formal Casual</p>
+                        <p class="font-light italic text-xs mt-2 text-gray-500">Reserva el color blanco para la novia.</p>
+                    </div>
+                    <div class="w-full mt-auto bg-bodas-crema text-bodas-oscuro px-8 py-3 rounded-full border border-bodas-rosa/30 text-xs uppercase tracking-widest font-bold opacity-70">
+                        ¡Luce Increíble!
+                    </div>
                 </div>
             </div>
         </div>
@@ -146,14 +159,14 @@
             </p>
 
             <div class="grid md:grid-cols-2 gap-8 items-stretch">
-                <!-- LIVERPOOL (CON NÚMERO DE EVENTO) -->
+                <!-- LIVERPOOL (CON NÚMERO DE EVENTO EN NEGRITAS) -->
                 <div class="glass p-8 rounded-[2rem] border border-white flex flex-col items-center hover:shadow-md transition-all h-full">
                     <div class="w-full h-32 flex items-center justify-center mb-4">
                         <img src="liverpool.png" class="max-h-20 w-auto object-contain" alt="Liverpool">
                     </div>
                     <div class="flex-grow flex flex-col justify-center text-center">
-                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-1 font-bold">Mesa de Boda Ricardo y Denisse</p>
-                        <p class="text-[10px] uppercase tracking-widest text-bodas-rosa font-bold mb-6">Número de evento: 51991374</p>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mb-2 font-bold">Mesa Ricardo y Denisse</p>
+                        <p class="text-xs uppercase tracking-widest text-bodas-rosa mb-6">Número de evento: <br> <span class="text-bodas-oscuro font-extrabold text-lg">51991374</span></p>
                     </div>
                     <a href="https://mesaderegalos.liverpool.com.mx/gestiondeeventos/listaderegalos/51991374" target="_blank" class="w-full bg-bodas-rosa text-white px-8 py-3 rounded-full hover:bg-bodas-oscuro transition-all text-xs uppercase tracking-widest font-bold shadow-sm">
                         Ver Mesa Liverpool
@@ -264,7 +277,7 @@
                 return;
             }
 
-            const miTelefono = "526442498510"; 
+            const miTelefono = "526441413170"; 
             const texto = `¡Hola! 💍\n\nQuiero confirmar mi asistencia para la boda:\n\n*Nombre:* ${nombre}\n*Respuesta:* ${asistencia}\n*Notas:* ${mensajeExtra || 'Sin notas adicionales.'}\n\n¡Nos vemos el 11 de diciembre!`;
             window.open(`https://wa.me/${miTelefono}?text=${encodeURIComponent(texto)}`, '_blank');
         }
